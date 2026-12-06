@@ -1,106 +1,67 @@
 import Link from "next/link";
-import { ArrowIcon } from "./icons";
+import { CloudShader } from "@/components/ui/cloud-shader";
 
 export function Hero() {
   return (
-    <section
-      id="top"
-      className="relative isolate min-h-[740px] overflow-hidden bg-[var(--forest)] pt-28 text-white lg:min-h-[790px]"
-    >
-      <div className="hero-grid absolute inset-0 opacity-30" />
-      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,52,43,.98)_0%,rgba(8,52,43,.88)_48%,rgba(8,52,43,.12)_100%)]" />
-
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 800 520"
-        className="absolute -bottom-24 right-[-8%] w-[54%] min-w-[680px] opacity-90"
+    <div className="p-2 sm:p-3">
+      <section
+        id="top"
+        className="relative isolate flex min-h-[min(46rem,92dvh)] flex-col overflow-hidden rounded-[20px] text-sky-950 sm:rounded-[24px]"
       >
-        <defs>
-          <linearGradient id="mountain" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#dbe9d7" />
-            <stop offset="1" stopColor="#80a08e" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M0 520 175 324l74 76 158-248 99 132 72-84 222 320H0Z"
-          fill="#184a3e"
+        <CloudShader
+          className="absolute inset-0"
+          speed={0.7}
+          count={5}
+          cloudColor="#f5f8fb"
+          skyTopColor="#62aaf5"
+          skyBottomColor="#bde1f7"
         />
-        <path
-          d="m407 152 99 132-73-28-26 38-49-9-95-69 144-64Z"
-          fill="url(#mountain)"
-        />
-        <path d="m578 200 222 320H550l28-320Z" fill="#2f6656" />
-      </svg>
 
-      <div className="relative mx-auto grid max-w-7xl px-5 sm:px-8 lg:grid-cols-[1.05fr_.95fr] lg:px-10">
-        <div className="max-w-3xl py-20 lg:py-32">
-          <div className="mb-7 inline-flex items-center gap-2 rounded-md border border-white/15 bg-white/8 px-3 py-2 text-xs font-bold uppercase tracking-[0.18em] text-[var(--lime)]">
-            <span className="size-2 rounded-full bg-[var(--lime)]" /> Canada{" "}
-            <span className="text-white/35">→</span> Nepal
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(30,111,190,.18)_0%,transparent_35%,rgba(255,255,255,.08)_100%)]" />
+
+        <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-5 pb-16 pt-28 text-center sm:px-8 sm:pb-20">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/15 px-3 py-2 text-xs font-bold uppercase tracking-[0.18em] text-sky-950 backdrop-blur-md">
+            Canada <span className="text-sky-700/60">→</span> Nepal
           </div>
-          <h1 className="max-w-[760px] text-5xl leading-[0.98] tracking-[-0.045em] sm:text-6xl lg:text-[82px]">
-            Honest food,
-            <span className="block font-[family-name:var(--font-patrick)] text-[var(--lime)]">
-              shared across borders.
+
+          <h1 className="max-w-3xl text-[clamp(2.75rem,7vw,5.25rem)] leading-[0.98] font-semibold tracking-[-0.045em] text-white text-balance drop-shadow-[0_2px_18px_rgba(30,99,170,.28)]">
+            Canadian staples,
+            <span className="block font-[family-name:var(--font-patrick)] text-sky-950">
+              Nepalese tables.
             </span>
           </h1>
-          <p className="mt-7 max-w-xl text-base leading-7 text-white/68 sm:text-lg">
-            We connect Canadian lentils and pulses with kitchens across
-            Nepal—handled with care, traded transparently, and delivered
-            reliably.
+
+          <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-sky-950/75 sm:text-base">
+            We source trusted Canadian lentils and pulses, handle export
+            logistics, and deliver quality food across the supply chain.
           </p>
-          <div className="mt-9 flex flex-wrap items-center gap-4">
+
+          <div className="mt-9 grid w-full max-w-[32rem] grid-cols-2 rounded-full border border-white/40 bg-sky-950/10 p-1 shadow-sm backdrop-blur-md">
             <Link
               href="#products"
-              className="inline-flex items-center gap-3 rounded-md bg-[var(--lime)] px-6 py-3.5 text-sm font-bold text-[var(--forest)] transition hover:-translate-y-0.5"
+              className="flex h-11 items-center justify-center rounded-full bg-white text-sm font-bold text-sky-700 shadow-sm transition hover:bg-sky-50"
             >
-              Explore our products <ArrowIcon />
+              Explore products
             </Link>
             <Link
               href="#contact"
-              className="inline-flex items-center gap-3 rounded-md border border-white/20 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-white/10"
+              className="flex h-11 items-center justify-center rounded-full text-sm font-bold text-sky-950 transition hover:bg-white/20"
             >
-              Talk to our team
+              Request a quote
             </Link>
           </div>
 
-          <div className="mt-14 grid max-w-xl grid-cols-3 gap-3 border-t border-white/12 pt-7">
-            <div>
-              <strong className="text-2xl text-[var(--lime)]">Direct</strong>
-              <span className="mt-1 block text-xs text-white/55">Sourcing</span>
-            </div>
-            <div>
-              <strong className="text-2xl text-[var(--lime)]">Quality</strong>
-              <span className="mt-1 block text-xs text-white/55">Checked</span>
-            </div>
-            <div>
-              <strong className="text-2xl text-[var(--lime)]">
-                End-to-end
-              </strong>
-              <span className="mt-1 block text-xs text-white/55">
-                Logistics
-              </span>
-            </div>
-          </div>
+          <Link
+            href="#process"
+            className="mt-5 flex items-center gap-2 rounded-md text-sm font-medium text-sky-950/75 transition hover:text-sky-950"
+          >
+            <span aria-hidden="true">↓</span>
+            See how trade works
+          </Link>
         </div>
-      </div>
 
-      <div className="absolute bottom-0 right-0 hidden w-[36%] border-l border-t border-white/10 bg-white/[0.055] p-6 backdrop-blur-sm lg:block">
-        <div className="flex items-end justify-between">
-          <div>
-            <p className="text-xs uppercase tracking-[0.22em] text-[var(--lime)]">
-              Route
-            </p>
-            <p className="mt-2 text-lg font-bold">
-              Canada <span className="text-white/40">→</span> Nepal
-            </p>
-          </div>
-          <div className="text-right">
-            <p className="text-3xl font-bold">2</p>
-            <p className="text-xs text-white/50">core categories</p>
-          </div>
-        </div>
-      </div>
-    </section>
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-white/30" />
+      </section>
+    </div>
   );
 }
