@@ -10,7 +10,7 @@ export function About() {
   return (
     <section id="about" className="px-5 py-20 sm:px-8 lg:px-10 lg:py-28">
       <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:items-center">
-        <div className="relative min-h-[480px] overflow-hidden rounded-md bg-[#d9dfc9]">
+        <div className="about-background relative min-h-[480px] overflow-hidden rounded-md">
           <div className="map-grid absolute inset-0 opacity-50" />
           <div className="absolute left-[10%] top-[16%] size-16 rounded-full border border-[var(--forest)]/20 bg-white/70" />
           <div className="absolute bottom-[15%] right-[12%] size-24 rounded-full border border-[var(--forest)]/20 bg-[var(--lime)]/70" />

@@ -3,58 +3,61 @@ import Link from "next/link";
 export function Header() {
   return (
     <header className="absolute inset-x-0 top-0 z-30">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8 lg:px-10">
+      <nav
+        aria-label="Main navigation"
+        className="mx-auto flex max-w-6xl justify-between items-center gap-8 px-5 py-5 sm:px-8 sm:py-6"
+      >
         <Link
           href="#top"
-          className="flex items-center gap-3 text-white"
+          className="flex items-center gap-2 text-[17px] font-bold tracking-[-0.03em] text-sky-950"
           aria-label="Himalayan Trade Co. home"
         >
-          <span className="grid size-10 place-items-center rounded-md border border-white/30 bg-white/10">
-            <svg aria-hidden="true" viewBox="0 0 40 40" className="size-7">
+          <span className="grid size-7 place-items-center rounded-full bg-white text-sky-700">
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5">
               <path
-                d="M7 30 16.5 13l5.2 8.2L26 15l7 15H7Z"
+                d="M3 18 9 7l3.2 5.1L15 8l6 10H3Z"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="2"
+                strokeWidth="1.7"
                 strokeLinejoin="round"
-              />
-              <path
-                d="m16.5 13 2.8 4.4M26 15l-2.1 3.3"
-                stroke="currentColor"
-                strokeWidth="2"
               />
             </svg>
           </span>
-          <span className="leading-none">
-            <strong className="block text-lg tracking-wide">HIMALAYAN</strong>
-            <span className="mt-1 block text-[10px] uppercase tracking-[0.34em] text-white/70">
-              Trade Co.
-            </span>
-          </span>
+          Himalayan
         </Link>
 
-        <nav
-          className="hidden items-center gap-8 text-sm text-white/80 md:flex"
-          aria-label="Main navigation"
-        >
-          <Link className="transition hover:text-white" href="#products">
-            Products
-          </Link>
-          <Link className="transition hover:text-white" href="#process">
-            How it works
-          </Link>
-          <Link className="transition hover:text-white" href="#about">
-            About us
-          </Link>
-        </nav>
+        <ul className="hidden items-center gap-1 lg:flex">
+          {[
+            ["Products", "#products"],
+            ["How it works", "#process"],
+            ["About", "#about"],
+          ].map(([label, href]) => (
+            <li key={href}>
+              <Link
+                href={href}
+                className="rounded-full px-3 py-2 text-sm font-medium text-sky-950/75 transition hover:bg-white/25 hover:text-sky-950"
+              >
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
 
-        <Link
-          href="#contact"
-          className="rounded-md bg-[var(--lime)] px-4 py-2.5 text-sm font-bold text-[var(--forest)] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#dbea78]"
-        >
-          Get a quote
-        </Link>
-      </div>
+        {/* <div className="ml-auto flex items-center gap-2">
+          <Link
+            href="#process"
+            className="hidden h-10 items-center rounded-full bg-white/10 px-4 text-sm font-medium text-white inset-ring inset-ring-white/10 transition hover:bg-white/15 sm:inline-flex"
+          >
+            Our process
+          </Link>
+          <Link
+            href="#contact"
+            className="inline-flex h-10 items-center rounded-full bg-[#dc7c5c] px-4 text-sm font-bold text-white shadow-sm transition hover:-translate-y-0.5"
+          >
+            Get a quote
+          </Link>
+        </div> */}
+      </nav>
     </header>
   );
 }
