@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Patrick_Hand_SC } from "next/font/google";
 import "./globals.css";
+import { Header } from "./components/header";
+import { Footer } from "./components/footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,7 +21,7 @@ const patrickHand = Patrick_Hand_SC({
 });
 
 export const metadata: Metadata = {
-  title: "Himalayan Trade Co.",
+  title: "Nepalcan Global Ventures Inc.",
   description: "Canadian lentils and pulses exported to Nepal.",
 };
 
@@ -29,7 +31,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${patrickHand.variable} h-full antialiased`}
     >
-      <body>{children}</body>
+      <body>
+        <Header />
+        {children}
+        <Footer/>
+      </body>
     </html>
   );
 }
