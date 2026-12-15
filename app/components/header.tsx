@@ -1,63 +1,60 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+export const navLinks = [
+  { name: "Home", href: "/" },
+  { name: "About", href: "/about" },
+  { name: "Products", href: "/products" },
+  { name: "Services", href: "/services" },
+  { name: "Associations", href: "/associations" },
+  { name: "Contact", href: "/contact" },
+];
 
 export function Header() {
+  const pathname = usePathname();
+
   return (
-    <header className="absolute inset-x-0 top-0 z-30">
-      <nav
-        aria-label="Main navigation"
-        className="mx-auto flex max-w-6xl justify-between items-center gap-8 px-5 py-5 sm:px-8 sm:py-6"
-      >
-        <Link
-          href="#top"
-          className="flex items-center gap-2 text-[17px] font-bold tracking-[-0.03em] text-sky-950"
-          aria-label="Himalayan Trade Co. home"
+    <header className="w-full border-b backdrop-blur sticky top-0 z-50">
+      <div className="max-w-7xl mx-auto px-4 pt-4 pb-2 flex flex-col items-center gap-3">
+        <div className="w-full text-center pb-3 border-b border-gray-200">
+          <Link
+            href="/"
+            className="text-3xl sm:text-5xl font-semibold tracking-tight text-gray-900 hover:opacity-90 transition-opacity"
+          >
+            Nepalcan Global Ventures Inc.
+          </Link>
+          <p className="mt-1 text-xs uppercase tracking-[0.2em] text-gray-500">
+            Cross-Border Trade & Partnerships
+          </p>
+        </div>
+        <nav
+          aria-label="Primary Navigation"
+          className="w-full flex flex-wrap sm:flex-nowrap items-center justify-between gap-1.5 sm:gap-2"
         >
-          <span className="grid size-7 place-items-center rounded-full bg-white text-sky-700">
-            <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5">
-              <path
-                d="M3 18 9 7l3.2 5.1L15 8l6 10H3Z"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.7"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </span>
-          Himalayan
-        </Link>
+          {navLinks.map((nav) => {
+            const isActive =
+              nav.href === "/"
+                ? pathname === "/"
+                : pathname.startsWith(nav.href);
 
-        <ul className="hidden items-center gap-1 lg:flex">
-          {[
-            ["Products", "#products"],
-            ["How it works", "#process"],
-            ["About", "#about"],
-          ].map(([label, href]) => (
-            <li key={href}>
+            return (
               <Link
-                href={href}
-                className="rounded-full px-3 py-2 text-sm font-medium text-sky-950/75 transition hover:bg-white/25 hover:text-sky-950"
+                key={nav.href}
+                href={nav.href}
+                className={`flex-1 min-w-12.5 text-center text-base sm:text-xl font-medium py-2.5 px-3 rounded-lg transition-all duration-200 ${
+                  isActive
+                    ? "bg-gray-900 text-white shadow-xs"
+                    : "text-gray-700 hover:bg-gray-100 hover:text-gray-950"
+                }`}
               >
-                {label}
+                {nav.name}
               </Link>
-            </li>
-          ))}
-        </ul>
-
-        {/* <div className="ml-auto flex items-center gap-2">
-          <Link
-            href="#process"
-            className="hidden h-10 items-center rounded-full bg-white/10 px-4 text-sm font-medium text-white inset-ring inset-ring-white/10 transition hover:bg-white/15 sm:inline-flex"
-          >
-            Our process
-          </Link>
-          <Link
-            href="#contact"
-            className="inline-flex h-10 items-center rounded-full bg-[#dc7c5c] px-4 text-sm font-bold text-white shadow-sm transition hover:-translate-y-0.5"
-          >
-            Get a quote
-          </Link>
-        </div> */}
-      </nav>
+            );
+          })}
+        </nav>
+      </div>
     </header>
   );
 }
