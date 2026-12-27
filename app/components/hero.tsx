@@ -4,13 +4,13 @@ export const sampleMarkers: GlobeMarker[] = [
   {
     lat: 27.7172,
     lng: 85.324,
-    src: "🇳🇵",
+    src: "https://flagcdn.com/w80/np.png",
     label: "Kathmandu",
   },
   {
     lat: 45.4215,
     lng: -75.6972,
-    src: "🇨🇦",
+    src: "https://flagcdn.com/w80/ca.png",
     label: "Ottawa",
   },
 ];
