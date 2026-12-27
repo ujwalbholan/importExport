@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Building2, Globe2, Handshake } from "lucide-react";
 import { PageIntro } from "../components/page-intro";
+import { ProductCTA } from "../components/product-cta";
 
 type AssociationTier = "Trade Council" | "Supply Network" | "Regional Partner";
 
@@ -197,23 +198,10 @@ export default function AssociationsPage() {
           </div>
         </section>
 
-        <section className="flex flex-col justify-between gap-6 rounded-2xl bg-gray-950 p-8 text-white sm:flex-row sm:items-center sm:p-10">
-          <div className="max-w-xl space-y-1.5">
-            <h2 className="text-2xl font-semibold tracking-tight">
-              Interested in partnering with us?
-            </h2>
-            <p className="text-sm text-gray-300">
-              Reach out to discuss trade collaborations, supplier networks, or
-              regional initiatives.
-            </p>
-          </div>
-          <Link
-            href="/contact"
-            className="inline-flex shrink-0 items-center justify-center rounded-lg bg-white px-5 py-2.5 text-sm font-medium text-gray-950 transition-colors hover:bg-gray-100"
-          >
-            Contact Us
-          </Link>
-        </section>
+        <ProductCTA
+          title="Interested in partnering with us?"
+          subtitle="Reach out to discuss trade collaborations, supplier networks, or regional initiatives."
+        />
       </div>
     </main>
   );

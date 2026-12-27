@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { PageIntro } from "../components/page-intro";
+import { ProductCTA } from "../components/product-cta";
 
 const highlights = [
   {
@@ -90,31 +90,10 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-gray-200 bg-gray-950 text-white p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
-          <div className="space-y-1.5 max-w-xl">
-            <h2 className="text-2xl font-semibold tracking-tight">
-              Looking to collaborate or explore what we offer?
-            </h2>
-            <p className="text-sm text-gray-300">
-              Explore our products and services, or reach out directly to start
-              a conversation.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href="/product"
-              className="rounded-lg bg-white text-gray-950 px-5 py-2.5 text-sm font-medium hover:bg-gray-100 transition-colors"
-            >
-              View Products
-            </Link>
-            <Link
-              href="/contact"
-              className="rounded-lg border border-white/25 px-5 py-2.5 text-sm font-medium text-white hover:bg-white/10 transition-colors"
-            >
-              Contact Us
-            </Link>
-          </div>
-        </section>
+        <ProductCTA
+          title="Looking to collaborate or explore what we offer?"
+          subtitle="Explore our products and services, or reach out directly to start a conversation."
+        />
       </div>
     </main>
   );

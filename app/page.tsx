@@ -10,6 +10,9 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { Hero } from "./components/hero";
+import { ProductCard } from "./components/product-card";
+import { ProductCTA } from "./components/product-cta";
+import { products } from "./data/products";
 
 const corridorHighlights = [
   {
@@ -36,23 +39,7 @@ const corridorHighlights = [
   },
 ];
 
-const featuredCategories = [
-  {
-    name: "Specialty Goods",
-    detail: "Sample loose-leaf tea, highland coffee, and curated pantry items",
-    href: "/product",
-  },
-  {
-    name: "Textiles & Craft",
-    detail: "Sample handloom throws, wool felt goods, and seasonal pieces",
-    href: "/product",
-  },
-  {
-    name: "Agri & Botanicals",
-    detail: "Sample culinary spices, herbs, and plant-based raw materials",
-    href: "/product",
-  },
-];
+const featuredProducts = [products[0], products[1], products[3]];
 
 const coreServices = [
   {
@@ -146,6 +133,32 @@ export default function Home() {
         </section>
 
         <section className="space-y-8 border-t border-gray-200 pt-16">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="space-y-2">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-500">
+                Products
+              </p>
+              <h2 className="text-3xl font-semibold tracking-tight text-gray-950">
+                Lentils & pulses
+              </h2>
+            </div>
+            <Link
+              href="/products"
+              className="inline-flex items-center gap-1 text-sm font-semibold text-gray-950 hover:underline"
+            >
+              <span>Explore full catalog</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {featuredProducts.map((product) => (
+              <ProductCard key={product.id} {...product} />
+            ))}
+          </div>
+        </section>
+
+        <section className="space-y-8 border-t border-gray-200 pt-16">
           <div className="max-w-2xl space-y-2">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-500">
               Cross-Border Corridor
@@ -185,52 +198,6 @@ export default function Home() {
                   ))}
                 </ul>
               </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="space-y-8 border-t border-gray-200 pt-16">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div className="max-w-2xl space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-500">
-                Products
-              </p>
-              <h2 className="text-3xl font-semibold tracking-tight text-gray-950">
-                Sample product lines for wholesale & trade.
-              </h2>
-            </div>
-            <Link
-              href="/product"
-              className="inline-flex items-center gap-1 text-sm font-semibold text-gray-950 hover:underline"
-            >
-              <span>Explore full catalog</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {featuredCategories.map((cat) => (
-              <Link
-                key={cat.name}
-                href={cat.href}
-                className="group flex flex-col justify-between rounded-2xl border border-gray-200 bg-gray-50/60 p-6 transition-colors hover:border-gray-300 hover:bg-white"
-              >
-                <div className="space-y-2">
-                  <h3 className="text-xl font-semibold tracking-tight text-gray-950">
-                    {cat.name}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-gray-600">
-                    {cat.detail}
-                  </p>
-                </div>
-                <span className="mt-6 inline-flex items-center gap-1 text-sm font-medium text-gray-900">
-                  <span>View items</span>
-                  <ArrowRight
-                    className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </span>
-              </Link>
             ))}
           </div>
         </section>
@@ -317,31 +284,10 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="flex flex-col justify-between gap-6 rounded-2xl bg-gray-950 p-8 text-white sm:flex-row sm:items-center sm:p-10">
-          <div className="max-w-xl space-y-1.5">
-            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-              Ready to explore sourcing or partnerships?
-            </h2>
-            <p className="text-sm text-gray-300">
-              Reach out with your product interests, target quantities, or
-              cross-border project goals.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href="/product"
-              className="rounded-lg border border-white/25 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white/10"
-            >
-              Browse Products
-            </Link>
-            <Link
-              href="/contact"
-              className="rounded-lg bg-white px-5 py-2.5 text-sm font-medium text-gray-950 transition-colors hover:bg-gray-100"
-            >
-              Contact Us
-            </Link>
-          </div>
-        </section>
+        <ProductCTA
+          title="Ready to explore sourcing or partnerships?"
+          subtitle="Reach out with your product interests, target quantities, or cross-border project goals."
+        />
       </div>
     </main>
   );
