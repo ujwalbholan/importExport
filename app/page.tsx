@@ -4,8 +4,6 @@ import {
   ArrowUpRight,
   Building2,
   Compass,
-  Globe2,
-  Handshake,
   Package,
   ShieldCheck,
 } from "lucide-react";
@@ -86,8 +84,8 @@ export default function Home() {
       <Hero />
 
       <div className="mx-auto max-w-6xl space-y-20 px-4 py-16 sm:px-6 sm:py-20">
-        <section className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-          <div className="space-y-4 lg:col-span-7">
+        <section className="max-w-3xl border-l-2 border-gray-200 py-1 pl-5 sm:pl-8">
+          <div className="space-y-4">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-500">
               About Nepalcan Global Ventures Inc.
             </p>
@@ -107,27 +105,6 @@ export default function Home() {
                 <span>Learn more about us</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-5">
-            <div className="rounded-2xl border border-gray-200 bg-gray-50/80 p-5 space-y-1.5">
-              <Globe2 className="h-5 w-5 text-gray-800" aria-hidden="true" />
-              <p className="text-sm font-semibold text-gray-950">
-                Bilateral Focus
-              </p>
-              <p className="text-xs leading-relaxed text-gray-600">
-                Aligned workflows between Nepal origins and Canadian markets.
-              </p>
-            </div>
-            <div className="rounded-2xl border border-gray-200 bg-gray-50/80 p-5 space-y-1.5">
-              <Handshake className="h-5 w-5 text-gray-800" aria-hidden="true" />
-              <p className="text-sm font-semibold text-gray-950">
-                Partner-First Model
-              </p>
-              <p className="text-xs leading-relaxed text-gray-600">
-                Built around transparent specs, clear terms, and lasting ties.
-              </p>
             </div>
           </div>
         </section>

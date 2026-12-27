@@ -142,6 +142,7 @@ function Marker({
   }, [marker.lat, marker.lng, radius]);
 
   const lineHeight = topPosition.distanceTo(surfacePosition);
+  const flagDiameter = Math.max(16, defaultSize * 280);
 
   // Check if marker is facing the camera
   useFrame(() => {
@@ -223,12 +224,12 @@ function Marker({
         >
           <div
             className={cn(
-              "cursor-pointer overflow-hidden rounded-full bg-neutral-900 shadow-lg transition-transform duration-200",
-              hovered && "scale-125 shadow-xl ring-1 ring-white/50",
+              "cursor-pointer overflow-hidden rounded-full shadow-md transition-transform duration-200",
+              hovered && "scale-110 shadow-lg",
             )}
             style={{
-              width: "8px",
-              height: "8px",
+              width: `${flagDiameter}px`,
+              height: `${flagDiameter}px`,
             }}
             onMouseEnter={handlePointerEnter}
             onMouseLeave={handlePointerLeave}
@@ -238,6 +239,8 @@ function Marker({
               src={marker.src}
               alt={marker.label || "Marker"}
               className="h-full w-full object-cover"
+              loading="lazy"
+              decoding="async"
               draggable={false}
             />
           </div>
