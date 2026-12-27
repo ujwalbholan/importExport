@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PageIntro } from "../components/page-intro";
 
 const highlights = [
   {
@@ -40,16 +41,10 @@ export default function AboutPage() {
   return (
     <main className="min-h-screen bg-white text-gray-900">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-16">
-        <section className="max-w-3xl space-y-4">
-          <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-gray-950">
-            Connecting Nepal and Canada through thoughtful global ventures.
-          </h1>
-          <p className="text-lg leading-relaxed text-gray-600">
-            Nepalcan Global Ventures Inc. focuses on building practical
-            commercial bridges, sourcing dependable products and services, and
-            fostering lasting partnerships across borders.
-          </p>
-        </section>
+        <PageIntro
+          title="Connecting Nepal and Canada through thoughtful global ventures."
+          description="Nepalcan Global Ventures Inc. focuses on building practical commercial bridges, sourcing dependable products and services, and fostering lasting partnerships across borders."
+        />
 
         <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {highlights.map((item) => (
