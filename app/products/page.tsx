@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, PackageCheck } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { PageIntro } from "../components/page-intro";
 
 type ProductCategory =
   | "All"
@@ -126,26 +127,11 @@ export default function ProductsPage() {
   return (
     <main className="min-h-screen bg-white text-gray-900">
       <div className="mx-auto max-w-6xl space-y-14 px-4 py-12 sm:px-6 sm:py-16">
-        {/* Page Header */}
-        <section className="max-w-3xl space-y-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-500">
-            Product Catalog
-          </p>
-          <h1 className="text-4xl font-semibold tracking-tight text-gray-950 sm:text-5xl">
-            Curated goods bridging Nepal and Canada.
-          </h1>
-          <p className="text-lg leading-relaxed text-gray-600">
-            Browse dummy sample products below to preview how categories,
-            minimum order quantities (MOQs), and sourcing details can be
-            organized for wholesale and trade inquiries.
-          </p>
-          <div className="inline-flex items-center gap-2 rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-xs font-medium text-amber-900">
-            <PackageCheck className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Placeholder catalog items — Replace with your live SKUs</span>
-          </div>
-        </section>
+        <PageIntro
+          title="Curated goods bridging Nepal and Canada."
+          description="Browse dummy sample products below to preview how categories, minimum order quantities (MOQs), and sourcing details can be organized for wholesale and trade inquiries."
+        />
 
-        {/* Category Filter Bar */}
         <section className="flex flex-wrap items-center justify-between gap-4 border-y border-gray-200 py-4">
           <div
             className="flex flex-wrap gap-2"
@@ -178,7 +164,6 @@ export default function ProductsPage() {
           </p>
         </section>
 
-        {/* Products Grid */}
         <section className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {filteredProducts.map((product) => (
             <article
@@ -228,7 +213,6 @@ export default function ProductsPage() {
           ))}
         </section>
 
-        {/* Bottom CTA */}
         <section className="flex flex-col justify-between gap-6 rounded-2xl bg-gray-950 p-8 text-white sm:flex-row sm:items-center sm:p-10">
           <div className="max-w-xl space-y-1.5">
             <h2 className="text-2xl font-semibold tracking-tight">

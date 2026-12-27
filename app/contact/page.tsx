@@ -1,8 +1,9 @@
 "use client";
 
-import { FormEvent, Suspense, useEffect, useState } from "react";
+import { FormEvent, Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { CheckCircle2, Clock, Globe2, Mail, MapPin } from "lucide-react";
+import { PageIntro } from "../components/page-intro";
 
 interface FormState {
   name: string;
@@ -24,22 +25,28 @@ const initialFormState: FormState = {
 
 function ContactFormContent() {
   const searchParams = useSearchParams();
-  const [formData, setFormData] = useState<FormState>(initialFormState);
-  const [submitted, setSubmitted] = useState(false);
+  const productFromUrl = searchParams.get("product");
 
-  useEffect(() => {
-    const productFromUrl = searchParams.get("product");
-    if (productFromUrl) {
-      setFormData((prev) => ({
-        ...prev,
-        topic: "Product & Wholesale Inquiry",
-        productInterest: productFromUrl,
-        message:
-          prev.message ||
-          `Hello, I would like more information about ${productFromUrl}.`,
-      }));
-    }
-  }, [searchParams]);
+  return (
+    <ContactForm
+      key={productFromUrl ?? "general-inquiry"}
+      productFromUrl={productFromUrl}
+    />
+  );
+}
+
+function ContactForm({ productFromUrl }: { productFromUrl: string | null }) {
+  const [formData, setFormData] = useState<FormState>(() => {
+    if (!productFromUrl) return initialFormState;
+
+    return {
+      ...initialFormState,
+      topic: "Product & Wholesale Inquiry",
+      productInterest: productFromUrl,
+      message: `Hello, I would like more information about ${productFromUrl}.`,
+    };
+  });
+  const [submitted, setSubmitted] = useState(false);
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -49,28 +56,12 @@ function ContactFormContent() {
   return (
     <main className="min-h-screen bg-white text-gray-900">
       <div className="mx-auto max-w-6xl space-y-14 px-4 py-12 sm:px-6 sm:py-16">
-        {/* Page Header */}
-        <section className="max-w-3xl space-y-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-500">
-            Contact Us
-          </p>
-          <h1 className="text-4xl font-semibold tracking-tight text-gray-950 sm:text-5xl">
-            Start a conversation with Nepalcan Global Ventures Inc.
-          </h1>
-          <p className="text-lg leading-relaxed text-gray-600">
-            Reach out regarding cross-border sourcing, wholesale product
-            inquiries, commercial services, or partner associations between
-            Nepal and Canada.
-          </p>
-          <div className="inline-flex items-center rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-xs font-medium text-amber-900">
-            Sample contact details & local form state — Connect an API route or
-            email service for live submissions
-          </div>
-        </section>
+        <PageIntro
+          title="Start a conversation with Nepalcan Global Ventures Inc."
+          description="Reach out regarding cross-border sourcing, wholesale product inquiries, commercial services, or partner associations between Nepal and Canada."
+        />
 
-        {/* Main 2-Column Layout: Form + Contact Details */}
         <section className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-          {/* Inquiry Form */}
           <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-2xs sm:p-8 lg:col-span-7">
             {submitted ? (
               <div className="space-y-4 py-6">
@@ -268,7 +259,6 @@ function ContactFormContent() {
             )}
           </div>
 
-          {/* Direct Channels & Regional Presence */}
           <div className="space-y-6 lg:col-span-5">
             <div className="rounded-2xl border border-gray-200 bg-gray-50/70 p-6 space-y-5">
               <h2 className="text-lg font-semibold tracking-tight text-gray-950">

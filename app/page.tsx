@@ -96,11 +96,9 @@ const featuredAssociations = [
 export default function Home() {
   return (
     <main>
-      {/* 1. Existing Hero Section */}
       <Hero />
 
       <div className="mx-auto max-w-6xl space-y-20 px-4 py-16 sm:px-6 sm:py-20">
-        {/* 2. About / Value Proposition Snapshot */}
         <section className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
           <div className="space-y-4 lg:col-span-7">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-500">
@@ -147,7 +145,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 3. Nepal <-> Canada Corridor Overview */}
         <section className="space-y-8 border-t border-gray-200 pt-16">
           <div className="max-w-2xl space-y-2">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-500">
@@ -192,7 +189,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 4. Featured Product Categories */}
         <section className="space-y-8 border-t border-gray-200 pt-16">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl space-y-2">
@@ -239,7 +235,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 5. Core Services */}
         <section className="space-y-8 border-t border-gray-200 pt-16">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl space-y-2">
@@ -282,7 +277,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 6. Associations Preview */}
         <section className="space-y-8 border-t border-gray-200 pt-16">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl space-y-2">
@@ -323,7 +317,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 7. Bottom Call to Action */}
         <section className="flex flex-col justify-between gap-6 rounded-2xl bg-gray-950 p-8 text-white sm:flex-row sm:items-center sm:p-10">
           <div className="max-w-xl space-y-1.5">
             <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">

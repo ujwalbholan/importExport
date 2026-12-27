@@ -256,6 +256,7 @@ interface RotatingGlobeProps {
   markers: GlobeMarker[];
   onMarkerClick?: (marker: GlobeMarker) => void;
   onMarkerHover?: (marker: GlobeMarker | null) => void;
+  onReady: () => void;
 }
 
 function RotatingGlobe({
@@ -263,6 +264,7 @@ function RotatingGlobe({
   markers,
   onMarkerClick,
   onMarkerHover,
+  onReady,
 }: RotatingGlobeProps) {
   const groupRef = useRef<THREE.Group>(null);
 
@@ -271,6 +273,10 @@ function RotatingGlobe({
     config.textureUrl,
     config.bumpMapUrl,
   ]);
+
+  React.useEffect(() => {
+    onReady();
+  }, [onReady]);
 
   // Configure textures
   useMemo(() => {
@@ -398,9 +404,10 @@ interface SceneProps {
   config: Required<Globe3DConfig>;
   onMarkerClick?: (marker: GlobeMarker) => void;
   onMarkerHover?: (marker: GlobeMarker | null) => void;
+  onReady: () => void;
 }
 
-function Scene({ markers, config, onMarkerClick, onMarkerHover }: SceneProps) {
+function Scene({ markers, config, onMarkerClick, onMarkerHover, onReady }: SceneProps) {
   const { camera } = useThree();
 
   // Set initial camera position (pulled back to accommodate markers)
@@ -430,6 +437,7 @@ function Scene({ markers, config, onMarkerClick, onMarkerHover }: SceneProps) {
         markers={markers}
         onMarkerClick={onMarkerClick}
         onMarkerHover={onMarkerHover}
+        onReady={onReady}
       />
 
       {/* Atmosphere (static) */}
@@ -456,22 +464,6 @@ function Scene({ markers, config, onMarkerClick, onMarkerHover }: SceneProps) {
         dampingFactor={0.1}
       />
     </>
-  );
-}
-
-// ============================================================================
-// Loading Fallback
-// ============================================================================
-
-function LoadingFallback() {
-  return (
-    <Html center>
-      <div className="flex shrink-0 flex-col items-center gap-3">
-        <span className="inline-block shrink-0 text-sm text-neutral-400">
-          Loading globe...
-        </span>
-      </div>
-    </Html>
   );
 }
 
@@ -510,13 +502,25 @@ export function Globe3D({
   onMarkerClick,
   onMarkerHover,
 }: Globe3DProps) {
+  const [isLoading, setIsLoading] = useState(true);
+  const handleReady = useCallback(() => setIsLoading(false), []);
+
   const mergedConfig = useMemo(
     () => ({ ...defaultConfig, ...config }),
     [config],
   );
 
   return (
-    <div className={cn("relative h-[500px] w-full", className)}>
+    <div
+      className={cn("relative h-[clamp(18rem,55vw,36rem)] w-full", className)}
+    >
+      {isLoading && (
+        <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
+          <span className="text-sm text-neutral-400" role="status">
+            Loading globe...
+          </span>
+        </div>
+      )}
       <Canvas
         gl={{
           antialias: true,
@@ -534,12 +538,13 @@ export function Globe3D({
           background: mergedConfig.backgroundColor || "transparent",
         }}
       >
-        <Suspense fallback={<LoadingFallback />}>
+        <Suspense fallback={null}>
           <Scene
             markers={markers}
             config={mergedConfig}
             onMarkerClick={onMarkerClick}
             onMarkerHover={onMarkerHover}
+            onReady={handleReady}
           />
         </Suspense>
       </Canvas>
