@@ -9,6 +9,7 @@ import {
   Truck,
 } from "lucide-react";
 import { PageIntro } from "../components/page-intro";
+import { ProductCTA } from "../components/product-cta";
 
 interface ServiceItem {
   id: string;
@@ -211,31 +212,10 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        <section className="flex flex-col justify-between gap-6 rounded-2xl bg-gray-950 p-8 text-white sm:flex-row sm:items-center sm:p-10">
-          <div className="max-w-xl space-y-1.5">
-            <h2 className="text-2xl font-semibold tracking-tight">
-              Need help scoping a cross-border project?
-            </h2>
-            <p className="text-sm text-gray-300">
-              Share what you are looking to source, ship, or build and we can
-              outline next steps.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href="/product"
-              className="rounded-lg border border-white/25 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white/10"
-            >
-              Browse Products
-            </Link>
-            <Link
-              href="/contact"
-              className="rounded-lg bg-white px-5 py-2.5 text-sm font-medium text-gray-950 transition-colors hover:bg-gray-100"
-            >
-              Contact Us
-            </Link>
-          </div>
-        </section>
+        <ProductCTA
+          title="Need help scoping a cross-border project?"
+          subtitle="Share what you are looking to source, ship, or build and we can outline next steps."
+        />
       </div>
     </main>
   );

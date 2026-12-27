@@ -40,8 +40,8 @@ const legalLinks = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-[var(--line)] bg-white/70 px-5 py-12 sm:px-8 lg:px-10">
-      <div className="mx-auto max-w-7xl space-y-10">
+    <footer className="border-t border-[var(--line)] bg-white/70 py-12">
+      <div className="mx-auto max-w-6xl space-y-10 px-4 sm:px-6">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
           <div className="space-y-3 md:col-span-5">
             <p className="text-lg font-semibold tracking-tight text-gray-950">
@@ -106,8 +106,8 @@ export function Footer() {
             </div>
           </div>
         </div>
-        <div className="px-4 py-6 sm:px-8 sm:py-8">
-          <div className="shimmer-logo text-center text-4xl font-bold tracking-tight sm:text-6xl lg:text-7xl">
+        <div className="py-6 sm:py-8">
+          <div className="text-center text-4xl font-bold tracking-tight sm:text-6xl lg:text-7xl">
             Nepalcan Global Ventures Inc.
           </div>
         </div>
