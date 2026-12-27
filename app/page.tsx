@@ -1,6 +1,5 @@
 import Link from "next/link";
 import {
-  ArrowRight,
   ArrowUpRight,
   Building2,
   Compass,
@@ -84,31 +83,6 @@ export default function Home() {
       <Hero />
 
       <div className="mx-auto max-w-6xl space-y-20 px-4 py-16 sm:px-6 sm:py-20">
-        <section className="max-w-3xl border-l-2 border-gray-200 py-1 pl-5 sm:pl-8">
-          <div className="space-y-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-500">
-              About Nepalcan Global Ventures Inc.
-            </p>
-            <h2 className="text-3xl font-semibold tracking-tight text-gray-950 sm:text-4xl">
-              A practical bridge between Nepal and Canada.
-            </h2>
-            <p className="text-base leading-relaxed text-gray-600">
-              We focus on dependable cross-border commerce—bringing together
-              curated products, structured trade services, and partner
-              associations so businesses can collaborate with confidence.
-            </p>
-            <div className="pt-1">
-              <Link
-                href="/about"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-950 hover:underline"
-              >
-                <span>Learn more about us</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-        </section>
-
         <section className="space-y-8 border-t border-gray-200 pt-16">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="space-y-2">
