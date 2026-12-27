@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Building2, Globe2, Handshake } from "lucide-react";
+import { PageIntro } from "../components/page-intro";
+import { ProductCTA } from "../components/product-cta";
 
 type AssociationTier = "Trade Council" | "Supply Network" | "Regional Partner";
 
@@ -101,25 +103,11 @@ export default function AssociationsPage() {
   return (
     <main className="min-h-screen bg-white text-gray-900">
       <div className="mx-auto max-w-6xl space-y-16 px-4 py-12 sm:px-6 sm:py-16">
-        {/* Header */}
-        <section className="max-w-3xl space-y-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-500">
-            Associations & Affiliations
-          </p>
-          <h1 className="text-4xl font-semibold tracking-tight text-gray-950 sm:text-5xl">
-            Partner networks supporting Nepal–Canada commerce.
-          </h1>
-          <p className="text-lg leading-relaxed text-gray-600">
-            Below is dummy sample data illustrating how Nepalcan Global Ventures
-            Inc. can showcase trade councils, supply cooperatives, and regional
-            partners.
-          </p>
-          <div className="inline-flex items-center rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-xs font-medium text-amber-900">
-            Sample / Dummy Data — Replace with verified partners before launch
-          </div>
-        </section>
+        <PageIntro
+          title="Partner networks supporting Nepal–Canada commerce."
+          description="Below is dummy sample data illustrating how Nepalcan Global Ventures Inc. can showcase trade councils, supply cooperatives, and regional partners."
+        />
 
-        {/* Partnership Value */}
         <section className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {partnershipBenefits.map((benefit) => {
             const Icon = benefit.icon;
@@ -142,7 +130,6 @@ export default function AssociationsPage() {
           })}
         </section>
 
-        {/* Sample Associations Grid */}
         <section className="space-y-6 border-t border-gray-200 pt-12">
           <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
             <div>
@@ -211,24 +198,10 @@ export default function AssociationsPage() {
           </div>
         </section>
 
-        {/* Bottom CTA */}
-        <section className="flex flex-col justify-between gap-6 rounded-2xl bg-gray-950 p-8 text-white sm:flex-row sm:items-center sm:p-10">
-          <div className="max-w-xl space-y-1.5">
-            <h2 className="text-2xl font-semibold tracking-tight">
-              Interested in partnering with us?
-            </h2>
-            <p className="text-sm text-gray-300">
-              Reach out to discuss trade collaborations, supplier networks, or
-              regional initiatives.
-            </p>
-          </div>
-          <Link
-            href="/contact"
-            className="inline-flex shrink-0 items-center justify-center rounded-lg bg-white px-5 py-2.5 text-sm font-medium text-gray-950 transition-colors hover:bg-gray-100"
-          >
-            Contact Us
-          </Link>
-        </section>
+        <ProductCTA
+          title="Interested in partnering with us?"
+          subtitle="Reach out to discuss trade collaborations, supplier networks, or regional initiatives."
+        />
       </div>
     </main>
   );

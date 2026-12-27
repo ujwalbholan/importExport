@@ -8,6 +8,8 @@ import {
   ShieldCheck,
   Truck,
 } from "lucide-react";
+import { PageIntro } from "../components/page-intro";
+import { ProductCTA } from "../components/product-cta";
 
 interface ServiceItem {
   id: string;
@@ -124,26 +126,11 @@ export default function ServicesPage() {
   return (
     <main className="min-h-screen bg-white text-gray-900">
       <div className="mx-auto max-w-6xl space-y-16 px-4 py-12 sm:px-6 sm:py-16">
-        {/* Hero */}
-        <section className="max-w-3xl space-y-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-500">
-            Services
-          </p>
-          <h1 className="text-4xl font-semibold tracking-tight text-gray-950 sm:text-5xl">
-            Practical trade and sourcing support between Nepal and Canada.
-          </h1>
-          <p className="text-lg leading-relaxed text-gray-600">
-            Explore dummy sample services showing how Nepalcan Global Ventures
-            Inc. can structure cross-border sourcing, market introductions, and
-            supply coordination.
-          </p>
-          <div className="inline-flex items-center rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-xs font-medium text-amber-900">
-            Sample service descriptions — Replace with your confirmed offerings
-            before launch
-          </div>
-        </section>
+        <PageIntro
+          title="Practical trade and sourcing support between Nepal and Canada."
+          description="Explore dummy sample services showing how Nepalcan Global Ventures Inc. can structure cross-border sourcing, market introductions, and supply coordination."
+        />
 
-        {/* Services Grid */}
         <section className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {sampleServices.map((service) => {
             const Icon = service.icon;
@@ -194,7 +181,6 @@ export default function ServicesPage() {
           })}
         </section>
 
-        {/* How an Engagement Works */}
         <section className="space-y-8 border-t border-gray-200 pt-12">
           <div className="max-w-2xl space-y-2">
             <h2 className="text-2xl font-semibold tracking-tight text-gray-950 sm:text-3xl">
@@ -226,32 +212,10 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        {/* CTA */}
-        <section className="flex flex-col justify-between gap-6 rounded-2xl bg-gray-950 p-8 text-white sm:flex-row sm:items-center sm:p-10">
-          <div className="max-w-xl space-y-1.5">
-            <h2 className="text-2xl font-semibold tracking-tight">
-              Need help scoping a cross-border project?
-            </h2>
-            <p className="text-sm text-gray-300">
-              Share what you are looking to source, ship, or build and we can
-              outline next steps.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href="/product"
-              className="rounded-lg border border-white/25 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white/10"
-            >
-              Browse Products
-            </Link>
-            <Link
-              href="/contact"
-              className="rounded-lg bg-white px-5 py-2.5 text-sm font-medium text-gray-950 transition-colors hover:bg-gray-100"
-            >
-              Contact Us
-            </Link>
-          </div>
-        </section>
+        <ProductCTA
+          title="Need help scoping a cross-border project?"
+          subtitle="Share what you are looking to source, ship, or build and we can outline next steps."
+        />
       </div>
     </main>
   );

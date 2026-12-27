@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { PageIntro } from "../components/page-intro";
+import { ProductCTA } from "../components/product-cta";
 
 const highlights = [
   {
@@ -39,87 +40,65 @@ const pillars = [
 export default function AboutPage() {
   return (
     <main className="min-h-screen bg-white text-gray-900">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-16">
-        <section className="max-w-3xl space-y-4">
-          <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-gray-950">
-            Connecting Nepal and Canada through thoughtful global ventures.
-          </h1>
-          <p className="text-lg leading-relaxed text-gray-600">
-            Nepalcan Global Ventures Inc. focuses on building practical
-            commercial bridges, sourcing dependable products and services, and
-            fostering lasting partnerships across borders.
-          </p>
-        </section>
+      <div className="mx-auto max-w-6xl space-y-20 px-4 py-12 sm:px-6 sm:py-16">
+        <PageIntro
+          title="Connecting Nepal and Canada through thoughtful global ventures."
+          description="Nepalcan Global Ventures Inc. focuses on building practical commercial bridges, sourcing dependable products and services, and fostering lasting partnerships across borders."
+        />
 
-        <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <section className="grid grid-cols-1 gap-y-7 border-y border-gray-200 py-7 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-0">
           {highlights.map((item) => (
-            <div
-              key={item.value}
-              className="rounded-2xl border border-gray-200 bg-gray-50/70 p-6 space-y-2"
-            >
-              <div className="text-xl font-semibold tracking-tight text-gray-950">
+            <div key={item.value} className="space-y-2 sm:px-2">
+              <div className="text-lg font-semibold tracking-tight text-gray-950 sm:text-xl">
                 {item.value}
               </div>
-              <p className="text-sm leading-relaxed text-gray-600">
+              <p className="max-w-sm text-sm leading-relaxed text-gray-600">
                 {item.label}
               </p>
             </div>
           ))}
         </section>
 
-        <section className="border-t border-gray-200 pt-12 space-y-8">
-          <div className="max-w-2xl space-y-2">
-            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-gray-950">
-              How We Approach Partnerships
+        <section className="grid gap-8 lg:grid-cols-12 lg:gap-16">
+          <div className="space-y-4 lg:col-span-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-500">
+              How we work
+            </p>
+            <h2 className="text-3xl font-semibold tracking-tight text-gray-950 sm:text-4xl">
+              Strong partnerships are built in the details.
             </h2>
-            <p className="text-base text-gray-600">
-              Cross-border work succeeds when expectations, quality standards,
-              and communication stay aligned from day one.
+            <p className="text-sm leading-relaxed text-gray-600 sm:text-base">
+              We keep expectations, quality standards, and communication clear
+              from the first conversation through delivery.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="lg:col-span-8">
             {pillars.map((pillar, idx) => (
-              <div key={pillar.title} className="space-y-2">
-                <span className="inline-block text-xs font-semibold text-gray-400">
+              <article
+                key={pillar.title}
+                className="grid grid-cols-[2.5rem_1fr] gap-4 border-t border-gray-200 py-5 sm:grid-cols-[3.5rem_1fr] sm:gap-6 sm:py-6"
+              >
+                <span className="pt-1 text-sm font-semibold tabular-nums text-gray-400">
                   0{idx + 1}
                 </span>
-                <h3 className="text-lg font-semibold text-gray-900">
-                  {pillar.title}
-                </h3>
-                <p className="text-sm leading-relaxed text-gray-600">
-                  {pillar.description}
-                </p>
-              </div>
+                <div className="space-y-2">
+                  <h3 className="text-xl font-semibold tracking-tight text-gray-950 sm:text-2xl">
+                    {pillar.title}
+                  </h3>
+                  <p className="max-w-2xl text-sm leading-relaxed text-gray-600 sm:text-base">
+                    {pillar.description}
+                  </p>
+                </div>
+              </article>
             ))}
           </div>
         </section>
 
-        <section className="rounded-2xl border border-gray-200 bg-gray-950 text-white p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
-          <div className="space-y-1.5 max-w-xl">
-            <h2 className="text-2xl font-semibold tracking-tight">
-              Looking to collaborate or explore what we offer?
-            </h2>
-            <p className="text-sm text-gray-300">
-              Explore our products and services, or reach out directly to start
-              a conversation.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href="/product"
-              className="rounded-lg bg-white text-gray-950 px-5 py-2.5 text-sm font-medium hover:bg-gray-100 transition-colors"
-            >
-              View Products
-            </Link>
-            <Link
-              href="/contact"
-              className="rounded-lg border border-white/25 px-5 py-2.5 text-sm font-medium text-white hover:bg-white/10 transition-colors"
-            >
-              Contact Us
-            </Link>
-          </div>
-        </section>
+        <ProductCTA
+          title="Looking to collaborate or explore what we offer?"
+          subtitle="Explore our products and services, or reach out directly to start a conversation."
+        />
       </div>
     </main>
   );

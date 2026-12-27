@@ -4,12 +4,13 @@ import {
   ArrowUpRight,
   Building2,
   Compass,
-  Globe2,
-  Handshake,
   Package,
   ShieldCheck,
 } from "lucide-react";
 import { Hero } from "./components/hero";
+import { ProductCard } from "./components/product-card";
+import { ProductCTA } from "./components/product-cta";
+import { products } from "./data/products";
 
 const corridorHighlights = [
   {
@@ -36,23 +37,7 @@ const corridorHighlights = [
   },
 ];
 
-const featuredCategories = [
-  {
-    name: "Specialty Goods",
-    detail: "Sample loose-leaf tea, highland coffee, and curated pantry items",
-    href: "/product",
-  },
-  {
-    name: "Textiles & Craft",
-    detail: "Sample handloom throws, wool felt goods, and seasonal pieces",
-    href: "/product",
-  },
-  {
-    name: "Agri & Botanicals",
-    detail: "Sample culinary spices, herbs, and plant-based raw materials",
-    href: "/product",
-  },
-];
+const featuredProducts = [products[0], products[1], products[3]];
 
 const coreServices = [
   {
@@ -96,13 +81,11 @@ const featuredAssociations = [
 export default function Home() {
   return (
     <main>
-      {/* 1. Existing Hero Section */}
       <Hero />
 
       <div className="mx-auto max-w-6xl space-y-20 px-4 py-16 sm:px-6 sm:py-20">
-        {/* 2. About / Value Proposition Snapshot */}
-        <section className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-          <div className="space-y-4 lg:col-span-7">
+        <section className="max-w-3xl border-l-2 border-gray-200 py-1 pl-5 sm:pl-8">
+          <div className="space-y-4">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-500">
               About Nepalcan Global Ventures Inc.
             </p>
@@ -124,30 +107,34 @@ export default function Home() {
               </Link>
             </div>
           </div>
+        </section>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-5">
-            <div className="rounded-2xl border border-gray-200 bg-gray-50/80 p-5 space-y-1.5">
-              <Globe2 className="h-5 w-5 text-gray-800" aria-hidden="true" />
-              <p className="text-sm font-semibold text-gray-950">
-                Bilateral Focus
+        <section className="space-y-8 border-t border-gray-200 pt-16">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="space-y-2">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-500">
+                Products
               </p>
-              <p className="text-xs leading-relaxed text-gray-600">
-                Aligned workflows between Nepal origins and Canadian markets.
-              </p>
+              <h2 className="text-3xl font-semibold tracking-tight text-gray-950">
+                Lentils & pulses
+              </h2>
             </div>
-            <div className="rounded-2xl border border-gray-200 bg-gray-50/80 p-5 space-y-1.5">
-              <Handshake className="h-5 w-5 text-gray-800" aria-hidden="true" />
-              <p className="text-sm font-semibold text-gray-950">
-                Partner-First Model
-              </p>
-              <p className="text-xs leading-relaxed text-gray-600">
-                Built around transparent specs, clear terms, and lasting ties.
-              </p>
-            </div>
+            <Link
+              href="/products"
+              className="inline-flex items-center gap-1 text-sm font-semibold text-gray-950 hover:underline"
+            >
+              <span>Explore full catalog</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {featuredProducts.map((product) => (
+              <ProductCard key={product.id} {...product} />
+            ))}
           </div>
         </section>
 
-        {/* 3. Nepal <-> Canada Corridor Overview */}
         <section className="space-y-8 border-t border-gray-200 pt-16">
           <div className="max-w-2xl space-y-2">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-500">
@@ -192,54 +179,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 4. Featured Product Categories */}
-        <section className="space-y-8 border-t border-gray-200 pt-16">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div className="max-w-2xl space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-500">
-                Products
-              </p>
-              <h2 className="text-3xl font-semibold tracking-tight text-gray-950">
-                Sample product lines for wholesale & trade.
-              </h2>
-            </div>
-            <Link
-              href="/product"
-              className="inline-flex items-center gap-1 text-sm font-semibold text-gray-950 hover:underline"
-            >
-              <span>Explore full catalog</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {featuredCategories.map((cat) => (
-              <Link
-                key={cat.name}
-                href={cat.href}
-                className="group flex flex-col justify-between rounded-2xl border border-gray-200 bg-gray-50/60 p-6 transition-colors hover:border-gray-300 hover:bg-white"
-              >
-                <div className="space-y-2">
-                  <h3 className="text-xl font-semibold tracking-tight text-gray-950">
-                    {cat.name}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-gray-600">
-                    {cat.detail}
-                  </p>
-                </div>
-                <span className="mt-6 inline-flex items-center gap-1 text-sm font-medium text-gray-900">
-                  <span>View items</span>
-                  <ArrowRight
-                    className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </section>
-
-        {/* 5. Core Services */}
         <section className="space-y-8 border-t border-gray-200 pt-16">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl space-y-2">
@@ -282,7 +221,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 6. Associations Preview */}
         <section className="space-y-8 border-t border-gray-200 pt-16">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl space-y-2">
@@ -323,32 +261,10 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 7. Bottom Call to Action */}
-        <section className="flex flex-col justify-between gap-6 rounded-2xl bg-gray-950 p-8 text-white sm:flex-row sm:items-center sm:p-10">
-          <div className="max-w-xl space-y-1.5">
-            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-              Ready to explore sourcing or partnerships?
-            </h2>
-            <p className="text-sm text-gray-300">
-              Reach out with your product interests, target quantities, or
-              cross-border project goals.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href="/product"
-              className="rounded-lg border border-white/25 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white/10"
-            >
-              Browse Products
-            </Link>
-            <Link
-              href="/contact"
-              className="rounded-lg bg-white px-5 py-2.5 text-sm font-medium text-gray-950 transition-colors hover:bg-gray-100"
-            >
-              Contact Us
-            </Link>
-          </div>
-        </section>
+        <ProductCTA
+          title="Ready to explore sourcing or partnerships?"
+          subtitle="Reach out with your product interests, target quantities, or cross-border project goals."
+        />
       </div>
     </main>
   );
