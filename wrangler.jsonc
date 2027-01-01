@@ -7,6 +7,7 @@
     "nodejs_compat",
     "handle_cross_request_promise_resolution",
   ],
+  "previews": {},
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS",
